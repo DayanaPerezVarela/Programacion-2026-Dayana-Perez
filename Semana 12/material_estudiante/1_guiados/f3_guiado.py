@@ -16,3 +16,19 @@ Compruebe: python verificar.py g3
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+import pandas as pd 
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
+
+print(datos["Año"] >= 2010)
+filtro = datos['Año'] >= 2010
+print(datos[filtro])
+
+desde_2010 = datos[filtro]
+
+print(desde_2010, "\nCantidad Registros desde 2010:", len(desde_2010))
+
+filtro = datos["Nacimientos"] > 80000
+muchos_nacimientos = datos[filtro]
+print(muchos_nacimientos, '\nCantidad años:' , len(muchos_nacimientos))

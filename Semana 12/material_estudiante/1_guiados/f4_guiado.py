@@ -17,3 +17,13 @@ Compruebe: python verificar.py g4
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+import pandas as pd 
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
+
+filtro = (datos ['Año'] >= 1990) & (datos["Año"] <=1999)
+print(filtro)
+
+noventas = datos[filtro]
+print("\nDecada de los noventas:\n", noventas)
